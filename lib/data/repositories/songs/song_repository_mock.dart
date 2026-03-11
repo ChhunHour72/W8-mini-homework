@@ -37,9 +37,12 @@ class SongRepositoryMock implements SongRepository {
     ),
   ];
 
+
   @override
   Future<List<Song>> fetchSongs() async {
-    await Future.delayed(Duration(minutes: 2), () {});
+    await Future.delayed(Duration(seconds: 3), () {
+
+    });
  
     return _songs;
   }
@@ -52,6 +55,12 @@ class SongRepositoryMock implements SongRepository {
 
     // - If not found : Throw an error with the message “no song found for id 25 in the database"
 
-    return Future.delayed(Duration.zero); // TO CHANGE !
+    return Future.delayed(Duration(seconds: 3), () {
+      try {
+        return _songs.firstWhere((s) => s.id == id);
+      } catch (e) {
+        throw Exception('no song found for id $id in the database');
+      }
+    }); // TO CHANGE !
   }
 }
